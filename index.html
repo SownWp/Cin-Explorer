@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinéExplorer</title>
+    <!-- Styles perso -->
+    <link rel="stylesheet" href="./css/style.css">
+    <!-- FontAwesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- GSAP pour les animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <!-- Header avec logo, recherche et actions -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <img src="./assets/images/logo.png" alt="CinéExplorer" id="logo-img">
+            </div>
+            
+            <!-- Barre de recherche -->
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Rechercher un film...">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+            
+            <!-- Boutons d'action du header -->
+            <div class="header-actions">
+                <button class="icon-btn" id="random-btn" title="Film aléatoire">
+                    <i class="fas fa-dice"></i>
+                </button>
+                <button class="icon-btn" id="favorites-btn" title="Mes favoris">
+                    <i class="fas fa-heart"></i>
+                </button>
+                <button class="icon-btn" id="theme-toggle" title="Mode sombre">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation des catégories -->
+    <nav class="categories-nav">
+        <div class="categories-container">
+            <!-- Les IDs de catégories viennent de l'API TheMovieDB -->
+            <button class="category-btn active" data-category="all">Tous</button>
+            <button class="category-btn" data-category="28">Action</button>
+            <button class="category-btn" data-category="12">Aventure</button>
+            <button class="category-btn" data-category="16">Animation</button>
+            <button class="category-btn" data-category="35">Comédie</button>
+            <button class="category-btn" data-category="80">Crime</button>
+            <button class="category-btn" data-category="99">Documentaire</button>
+            <button class="category-btn" data-category="18">Drame</button>
+            <button class="category-btn" data-category="10751">Famille</button>
+            <button class="category-btn" data-category="14">Fantastique</button>
+            <button class="category-btn" data-category="36">Histoire</button>
+            <button class="category-btn" data-category="27">Horreur</button>
+            <button class="category-btn" data-category="10402">Musique</button>
+            <button class="category-btn" data-category="9648">Mystère</button>
+            <button class="category-btn" data-category="10749">Romance</button>
+            <button class="category-btn" data-category="878">Science-Fiction</button>
+            <button class="category-btn" data-category="10770">TV Movie</button>
+            <button class="category-btn" data-category="53">Thriller</button>
+            <button class="category-btn" data-category="10752">Guerre</button>
+            <button class="category-btn" data-category="37">Western</button>
+        </div>
+    </nav>
+    
+    <!-- Contenu principal -->
+    <main class="main-content">
+        <!-- Loader qui s'affiche pendant le chargement -->
+        <div class="loader" id="loader">
+            <div class="loader-spinner"></div>
+        </div>
+
+        <!-- Container où les films vont s'afficher -->
+        <div class="movies-container" id="movies-container"></div>
+
+        <!-- Page des favoris (cachée par défaut) -->
+        <div class="favorites-page hidden" id="favorites-page">
+            <h2 class="page-title">Mes Favoris</h2>
+            <div class="favorites-container" id="favorites-container"></div>
+        </div>
+    </main>
+
+    <!-- Modal pour afficher les détails d'un film -->
+    <div class="modal hidden" id="movie-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-body" id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Script principal -->
+    <script src="./js/script.js"></script>
+</body>
+</html>
